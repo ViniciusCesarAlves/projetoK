@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 35%, #111633 0%, #070919 55%, #03040a 100%);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* Luxury Parchment Surface */
+.parchment-sheet {
+  background-color: #fbf5e8;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(255, 248, 231, 0.92), rgba(244, 231, 206, 0.96) 72%, rgba(232, 213, 180, 0.98) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(139, 109, 67, 0.018) 0px,
+      rgba(139, 109, 67, 0.018) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(139, 109, 67, 0.014) 0px,
+      rgba(139, 109, 67, 0.014) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  box-shadow:
+    0 35px 95px -15px rgba(0, 0, 0, 0.85),
+    0 0 65px -10px rgba(245, 190, 95, 0.34),
+    inset 0 0 42px rgba(168, 125, 62, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Custom golden scrollbar inside long letters */
+.letter-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.letter-scroll::-webkit-scrollbar-track {
+  background: rgba(180, 140, 78, 0.08);
+  border-radius: 999px;
+}
+
+.letter-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(196, 148, 72, 0.45), rgba(152, 106, 42, 0.65));
+  border-radius: 999px;
+}
+
+.letter-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(152, 106, 42, 0.85);
+}
+
+/* Editorial Drop Cap */
+.letter-dropcap::first-letter {
+  float: left;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 3.55rem;
+  line-height: 0.82;
+  padding-right: 0.65rem;
+  padding-top: 0.18rem;
+  padding-bottom: 0.1rem;
+  font-weight: 600;
+  color: #8c5a1b;
+  text-shadow: 0 2px 10px rgba(212, 160, 72, 0.28);
+}
+
+/* Shimmering Gold Text */
+.gold-shimmer-text {
+  background: linear-gradient(
+    110deg,
+    #f6e3ba 0%,
+    #ffd984 28%,
+    #fff7df 48%,
+    #e5b354 68%,
+    #f6e3ba 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 6s linear infinite;
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+/* Signature Ink Draw Animation */
+@keyframes inkDraw {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.2;
+    transform: translateY(4px);
+  }
+  100% {
+    clip-path: inset(0 0% 0 0);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-ink-signature {
+  animation: inkDraw 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle floating dust motes on open letter */
+@keyframes floatMote {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(12px, -22px, 0) scale(1.35);
+    opacity: 0.85;
+  }
+}
+
+.mote-particle {
+  animation: floatMote var(--dur, 5s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
